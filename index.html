@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>For You ✨</title>
+  <title>ချစ်အတွက် ✨</title>
   <style>
     :root {
       --bg-dark: #09090d;
@@ -110,11 +110,7 @@
       50% { box-shadow: 0 0 28px rgba(255,225,165,0.75); transform: scale(1.05); }
     }
 
-    .lock-title {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-    }
+    .lock-title { font-size: 20px; font-weight: 700; letter-spacing: 0.6px; }
     .lock-quote {
       font-size: 12.5px;
       color: rgba(255, 255, 255, 0.72);
@@ -123,15 +119,9 @@
       line-height: 1.5;
     }
 
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin: 22px 0 20px;
-    }
+    .dots { display: flex; justify-content: center; gap: 14px; margin: 22px 0 20px; }
     .dot {
-      width: 14px;
-      height: 14px;
+      width: 14px; height: 14px;
       border-radius: 50%;
       border: 1.5px solid rgba(255, 255, 255, 0.55);
       background: transparent;
@@ -144,12 +134,7 @@
       transform: scale(1.18);
     }
 
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 8px;
-    }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
     .key {
       height: 58px;
       border-radius: 18px;
@@ -166,20 +151,10 @@
       background: rgba(255, 255, 255, 0.26);
       box-shadow: 0 0 18px rgba(255, 225, 165, 0.55);
     }
-    .key.sub-key {
-      font-size: 14px;
-      opacity: 0.85;
-    }
+    .key.sub-key { font-size: 14px; opacity: 0.85; }
 
-    .lock-msg {
-      font-size: 12px;
-      min-height: 18px;
-      margin-top: 12px;
-      color: #ffb3b3;
-    }
-    .shake {
-      animation: shakeAnim 0.35s ease;
-    }
+    .lock-msg { font-size: 12px; min-height: 18px; margin-top: 12px; color: #ffb3b3; }
+    .shake { animation: shakeAnim 0.35s ease; }
     @keyframes shakeAnim {
       0%, 100% { transform: translateX(0); }
       20%, 60% { transform: translateX(-8px); }
@@ -237,6 +212,50 @@
     h1 { font-size: 20px; letter-spacing: 0.5px; }
     p.sub { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 3px; }
 
+    /* ====== NEW: MUSIC PLAYER ====== */
+    .music-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+    .vinyl {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 12%, #111 14%, #2a2a38 40%, #111 70%, #2a2a38 100%);
+      border: 2px solid rgba(255,255,255,0.35);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    .vinyl.spinning {
+      animation: spinDisc 4s linear infinite;
+      box-shadow: 0 0 14px rgba(255,225,165,0.45);
+    }
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .music-info { flex: 1; overflow: hidden; }
+    .music-title { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .music-sub { font-size: 11.5px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+    .play-btn {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .play-btn:active { transform: scale(1.15); }
+
     /* Magnifying Glass */
     .magnifier-container {
       position: relative;
@@ -265,6 +284,132 @@
       z-index: 10;
     }
 
+    /* Polaroid Flip Gallery */
+    .gallery-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 6px 2px 10px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .gallery-scroll::-webkit-scrollbar { display: none; }
+
+    .polaroid-wrap {
+      flex: 0 0 200px;
+      height: 245px;
+      perspective: 900px;
+      scroll-snap-align: center;
+      cursor: pointer;
+    }
+    .polaroid-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .polaroid-wrap.flipped .polaroid-inner { transform: rotateY(180deg); }
+    .polaroid-front, .polaroid-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 10px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .polaroid-front {
+      background: #f5f5f5;
+      color: #1a1a22;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    }
+    .polaroid-front img { width: 100%; height: 185px; object-fit: cover; border-radius: 8px; }
+    .polaroid-caption { font-size: 12px; font-weight: 600; text-align: center; margin-top: 6px; }
+    .polaroid-back {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(12px);
+      transform: rotateY(180deg);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 18px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #fff;
+    }
+
+    /* ====== NEW: COUPLE QUIZ ====== */
+    .quiz-progress {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 8px;
+    }
+    .quiz-question {
+      font-size: 14.5px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+    .quiz-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .quiz-result-box {
+      text-align: center;
+      padding: 10px 4px;
+      display: none;
+    }
+    .quiz-score {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffe3a8;
+      margin: 6px 0;
+    }
+
+    /* Lucky Wheel */
+    .wheel-area {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 12px auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 18px solid #fff;
+      filter: drop-shadow(0 0 6px rgba(255,225,165,0.8));
+      z-index: 5;
+    }
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.45);
+      box-shadow: 0 0 24px rgba(255,225,165,0.2);
+      transition: transform 4.2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
+    .wheel-result {
+      text-align: center;
+      font-size: 13.5px;
+      min-height: 22px;
+      margin-top: 10px;
+      color: #ffe3a8;
+      font-weight: 600;
+    }
+
     /* Scratch Card */
     .scratch-box {
       position: relative;
@@ -278,34 +423,12 @@
       background: rgba(255,255,255,0.05);
       border: 1px dashed rgba(255,255,255,0.3);
     }
-    .secret-msg {
-      font-size: 15px;
-      font-weight: 600;
-      text-align: center;
-      padding: 10px;
-    }
-    canvas#scratchCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: pointer;
-    }
+    .secret-msg { font-size: 15px; font-weight: 600; text-align: center; padding: 10px; }
+    canvas#scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
 
-    .letter-text {
-      font-size: 14px;
-      line-height: 1.7;
-      min-height: 60px;
-      color: rgba(255,255,255,0.9);
-      margin-top: 10px;
-    }
+    .letter-text { font-size: 14px; line-height: 1.7; min-height: 60px; color: rgba(255,255,255,0.9); margin-top: 10px; }
 
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; }
     .icon-btn {
       width: 40px; height: 40px;
       border-radius: 50%;
@@ -318,7 +441,6 @@
     }
     .icon-btn:active { transform: scale(1.2); }
 
-    /* Footer Credit */
     .credit {
       text-align: center;
       font-size: 11.5px;
@@ -329,20 +451,14 @@
     .lock-credit {
       position: absolute;
       bottom: 20px;
-      left: 0;
-      right: 0;
+      left: 0; right: 0;
       text-align: center;
       font-size: 11.5px;
       color: rgba(255, 255, 255, 0.5);
       letter-spacing: 0.4px;
     }
 
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 99;
-    }
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
   </style>
 </head>
 <body>
@@ -389,10 +505,24 @@
   <div class="app-container" id="mainApp">
     <div class="top-bar">
       <div>
-        <h1>✨ For You</h1>
+        <h1>✨ ချစ်အတွက်</h1>
         <p class="sub">Interactive Web Gift</p>
       </div>
       <button class="icon-btn" id="soundToggle" title="Sound On/Off">🔊</button>
+    </div>
+
+    <!-- Feature: Background Music Player -->
+    <div class="glass-card music-card">
+      <div class="vinyl" id="vinylDisc">♪</div>
+      <div class="music-info">
+        <div class="music-title">Our Special Song</div>
+        <div class="music-sub" id="musicStatus">Tap play to listen 🤍</div>
+      </div>
+      <button class="play-btn" id="musicBtn">▶</button>
+      <!-- ကိုယ့်သီချင်းဖိုင် music.mp3 ထည့်ရင် src နေရာမှာ music.mp3 လို့ ပြောင်းပေးပါ -->
+      <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+      </audio>
     </div>
 
     <!-- Feature: Magnifying Glass Photo -->
@@ -404,6 +534,82 @@
         <img id="magImg" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&q=80" alt="Memory Photo" crossorigin="anonymous" />
         <div class="lens" id="magLens"></div>
       </div>
+    </div>
+
+    <!-- Feature: Polaroid Flip Gallery -->
+    <div class="glass-card">
+      <p style="font-size:13px; margin-bottom:8px; opacity:0.85;">
+        📸 <b>အမှတ်တရကဒ်များ:</b> ဘေးဆွဲကြည့်ပြီး ကဒ်ကိုနှိပ်လှန်ပါ
+      </p>
+      <div class="gallery-scroll">
+        <div class="polaroid-wrap" onclick="flipCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500&q=80" alt="Memory 1" />
+              <div class="polaroid-caption">Moment #1 ✨</div>
+            </div>
+            <div class="polaroid-back">
+              "Even ordinary days feel like a scene from a movie with you."
+            </div>
+          </div>
+        </div>
+        <div class="polaroid-wrap" onclick="flipCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=500&q=80" alt="Memory 2" />
+              <div class="polaroid-caption">Moment #2 🤍</div>
+            </div>
+            <div class="polaroid-back">
+              မင်းရဲ့အပြုံးက ငါ့အတွက် အကောင်းဆုံး ဆေးတစ်ခွက်ပါပဲ။
+            </div>
+          </div>
+        </div>
+        <div class="polaroid-wrap" onclick="flipCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=500&q=80" alt="Memory 3" />
+              <div class="polaroid-caption">Moment #3 🌙</div>
+            </div>
+            <div class="polaroid-back">
+              "No matter how far, my heart always finds its way back to you."
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature: Couple Quiz -->
+    <div class="glass-card">
+      <p style="font-size:13px; margin-bottom:10px; opacity:0.85;">
+        💘 <b>Couple Quiz:</b> ကို့အကြောင်း ချစ်ဘယ်လောက်သိလဲ
+      </p>
+      <div id="quizBody">
+        <div class="quiz-progress" id="quizProgress">မေးခွန်း 1 / 3</div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-btns">
+          <button class="btn" onclick="answerQuiz(true)">ဟုတ်တယ် 🤍</button>
+          <button class="btn" onclick="answerQuiz(false)">မဟုတ်ဘူး</button>
+        </div>
+      </div>
+      <div class="quiz-result-box" id="quizResultBox">
+        <div style="font-size:13px; opacity:0.8;">ချစ်ရဲ့ ရမှတ်</div>
+        <div class="quiz-score" id="quizScore">100%</div>
+        <div id="quizMsg" style="font-size:13.5px; line-height:1.5; margin-bottom:12px;"></div>
+        <button class="btn" onclick="restartQuiz()">🔄 ပြန်ဖြေကြည့်မယ်</button>
+      </div>
+    </div>
+
+    <!-- Feature: Lucky Wheel -->
+    <div class="glass-card">
+      <p style="font-size:13px; opacity:0.85;">
+        🎡 <b>လက်ဆောင်ဘီး (Lucky Wheel):</b> ကံစမ်းပြီး ဆုယူပါ
+      </p>
+      <div class="wheel-area">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" width="300" height="300"></canvas>
+      </div>
+      <button class="btn" id="spinBtn">✨ ဘီးလှည့်မယ် (Spin)</button>
+      <div class="wheel-result" id="wheelResult"></div>
     </div>
 
     <!-- Feature: Scratch to Reveal -->
@@ -459,6 +665,32 @@
       if (soundEnabled) playTone(660, 0.1);
     });
 
+    // ====== Background Music Player ======
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    const vinylDisc = document.getElementById('vinylDisc');
+    const musicStatus = document.getElementById('musicStatus');
+    let isPlaying = false;
+
+    musicBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicBtn.textContent = '⏸';
+          vinylDisc.classList.add('spinning');
+          musicStatus.textContent = 'Now playing... ✨';
+        }).catch(() => {
+          musicStatus.textContent = 'Tap again to play';
+        });
+      } else {
+        bgMusic.pause();
+        isPlaying = false;
+        musicBtn.textContent = '▶';
+        vinylDisc.classList.remove('spinning');
+        musicStatus.textContent = 'Paused';
+      }
+    });
+
     // ====== Ambient Glowing Orbs ======
     const lightsBg = document.getElementById('lightsBg');
     for (let i = 0; i < 22; i++) {
@@ -483,9 +715,7 @@
     const mainApp = document.getElementById('mainApp');
 
     function updateDots() {
-      dots.forEach((d, idx) => {
-        d.classList.toggle('filled', idx < entered.length);
-      });
+      dots.forEach((d, idx) => d.classList.toggle('filled', idx < entered.length));
     }
 
     function checkCode() {
@@ -497,7 +727,7 @@
         setTimeout(() => {
           lockScreen.classList.add('unlocked');
           mainApp.classList.add('show');
-          initScratch(); // size canvas after visible
+          initScratch();
           burst();
         }, 420);
       } else {
@@ -507,10 +737,7 @@
         lockCard.classList.remove('shake');
         void lockCard.offsetWidth;
         lockCard.classList.add('shake');
-        setTimeout(() => {
-          entered = "";
-          updateDots();
-        }, 380);
+        setTimeout(() => { entered = ""; updateDots(); }, 380);
       }
     }
 
@@ -524,18 +751,123 @@
         if (entered.length === 4) setTimeout(checkCode, 150);
       });
     });
+    document.getElementById('delBtn').addEventListener('click', () => { playTone(320, 0.05); entered = entered.slice(0, -1); updateDots(); });
+    document.getElementById('clearBtn').addEventListener('click', () => { playTone(280, 0.05); entered = ""; lockMsg.textContent = ""; updateDots(); });
 
-    document.getElementById('delBtn').addEventListener('click', () => {
-      playTone(320, 0.05);
-      entered = entered.slice(0, -1);
-      updateDots();
-    });
+    // ====== Polaroid Flip ======
+    function flipCard(el) {
+      playTone(540, 0.07, 'triangle');
+      el.classList.toggle('flipped');
+    }
 
-    document.getElementById('clearBtn').addEventListener('click', () => {
-      playTone(280, 0.05);
-      entered = "";
-      lockMsg.textContent = "";
-      updateDots();
+    // ====== Couple Quiz Logic ======
+    const quizData = [
+      { q: "ကို့အတွက် ချစ်က ကော်ဖီထက် အများကြီး ပိုအရေးကြီးတယ် ဟုတ်လား?", ans: true },
+      { q: "ချစ်စိတ်ဆိုးနေရင် စကားအများကြီး ပြောတတ်တယ် ဟုတ်လား?", ans: false },
+      { q: "ကိုနဲ့ချစ်ရဲ့ အမှတ်တရတွေက အမြဲလှပနေမယ်လို့ ယုံတယ် ဟုတ်လား?", ans: true }
+    ];
+    let qIdx = 0;
+    let qScore = 0;
+    const quizBody = document.getElementById('quizBody');
+    const quizProgress = document.getElementById('quizProgress');
+    const quizQuestion = document.getElementById('quizQuestion');
+    const quizResultBox = document.getElementById('quizResultBox');
+    const quizScoreEl = document.getElementById('quizScore');
+    const quizMsgEl = document.getElementById('quizMsg');
+
+    function loadQuiz() {
+      quizProgress.textContent = `မေးခွန်း ${qIdx + 1} / ${quizData.length}`;
+      quizQuestion.textContent = quizData[qIdx].q;
+    }
+    loadQuiz();
+
+    function answerQuiz(userAns) {
+      playTone(userAns === quizData[qIdx].ans ? 700 : 320, 0.09, 'triangle');
+      if (userAns === quizData[qIdx].ans) qScore++;
+      qIdx++;
+      if (qIdx < quizData.length) {
+        loadQuiz();
+      } else {
+        quizBody.style.display = 'none';
+        quizResultBox.style.display = 'block';
+        const percent = Math.round((qScore / quizData.length) * 100);
+        quizScoreEl.textContent = `${percent}%`;
+        quizMsgEl.textContent = percent === 100
+          ? "အရမ်းတော်တယ် ချစ်ရယ်! ကို့အကြောင်း အကုန်သိနေတာပဲ 🤍"
+          : "ဘာပဲဖြစ်ဖြစ် ကို့ရဲ့ အချစ်ဆုံးက ချစ်ပါပဲ ✨";
+        burst();
+      }
+    }
+
+    function restartQuiz() {
+      playTone(500, 0.06);
+      qIdx = 0; qScore = 0;
+      quizBody.style.display = 'block';
+      quizResultBox.style.display = 'none';
+      loadQuiz();
+    }
+
+    // ====== Lucky Wheel ======
+    const prizes = [
+      "100 Kisses 💋",
+      "1 Hour Hug 🤍",
+      "Coffee Date ☕",
+      "Movie Night 🎬",
+      "Sweet Message 💌",
+      "Dinner Treat 🍜"
+    ];
+    const wColors = ["#1f1f2e", "#2d2d44", "#242438", "#35354f", "#202030", "#303048"];
+    const wCanvas = document.getElementById('wheelCanvas');
+    const wCtx = wCanvas.getContext('2d');
+    const arc = (2 * Math.PI) / prizes.length;
+
+    function drawWheel() {
+      const r = wCanvas.width / 2;
+      prizes.forEach((label, i) => {
+        const angle = i * arc;
+        wCtx.beginPath();
+        wCtx.moveTo(r, r);
+        wCtx.arc(r, r, r, angle, angle + arc);
+        wCtx.fillStyle = wColors[i % wColors.length];
+        wCtx.fill();
+        wCtx.strokeStyle = "rgba(255,255,255,0.22)";
+        wCtx.lineWidth = 2;
+        wCtx.stroke();
+
+        wCtx.save();
+        wCtx.translate(r, r);
+        wCtx.rotate(angle + arc / 2);
+        wCtx.textAlign = "right";
+        wCtx.fillStyle = "#fff";
+        wCtx.font = "bold 14px sans-serif";
+        wCtx.fillText(label, r - 18, 5);
+        wCtx.restore();
+      });
+    }
+    drawWheel();
+
+    let currentDeg = 0;
+    let spinning = false;
+    const spinBtn = document.getElementById('spinBtn');
+    const wheelResult = document.getElementById('wheelResult');
+
+    spinBtn.addEventListener('click', () => {
+      if (spinning) return;
+      spinning = true;
+      wheelResult.textContent = "Spinning... ✨";
+      playTone(500, 0.1, 'triangle');
+      const extraDeg = 1440 + Math.floor(Math.random() * 360);
+      currentDeg += extraDeg;
+      wCanvas.style.transform = `rotate(${currentDeg}deg)`;
+
+      setTimeout(() => {
+        spinning = false;
+        const normalized = currentDeg % 360;
+        const degPerSlice = 360 / prizes.length;
+        const index = Math.floor(((360 - normalized + 270) % 360) / degPerSlice) % prizes.length;
+        wheelResult.textContent = `🎉 ဆုရရှိပါတယ်: ${prizes[index]}`;
+        burst();
+      }, 4250);
     });
 
     // ====== Magnifying Glass Logic ======
@@ -552,11 +884,7 @@
       let x = clientX - rect.left;
       let y = clientY - rect.top;
 
-      if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
-        lens.style.display = 'none';
-        return;
-      }
-
+      if (x < 0 || y < 0 || x > rect.width || y > rect.height) { lens.style.display = 'none'; return; }
       lens.style.display = 'block';
       lens.style.backgroundImage = `url('${magImg.src}')`;
       lens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
@@ -612,7 +940,7 @@
     // ====== Typewriter Letter ======
     const openLetterBtn = document.getElementById('openLetterBtn');
     const letterText = document.getElementById('letterText');
-    const message = "အချစ်ဆုံးလေးရေ... အချိန်တွေ ဘယ်လောက်ပြောင်းပြောင်း ငါတို့ရဲ့ အမှတ်တရလေးတွေက အမြဲလှပနေမှာပါ။ ဒီ web လက်ဆောင်လေးက မင်းအတွက်ပဲ သီးသန့်ဖန်တီးထားတာပါ။";
+    const message = "အချစ်ဆုံးလေးရေ... အချိန်တွေ ဘယ်လောက်ပြောင်းပြောင်း ငါတို့ရဲ့ အမှတ်တရလေးတွေက အမြဲလှပနေမှာပါ။ ဒီ web လက်ဆောင်လေးက ချစ်အတွက်ပဲ သီးသန့်ဖန်တီးထားတာပါ။";
     let typing = false;
 
     openLetterBtn.addEventListener('click', () => {
@@ -627,10 +955,7 @@
         letterText.textContent += message[i];
         playTone(400 + Math.random() * 150, 0.02);
         i++;
-        if (i >= message.length) {
-          clearInterval(timer);
-          typing = false;
-        }
+        if (i >= message.length) { clearInterval(timer); typing = false; }
       }, 65);
     });
 

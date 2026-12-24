@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Special Interactive Gift</title>
+  <style>
+    :root {
+      --bg-dark: #0a0a0f;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --accent: #ffffff;
+      --glow: rgba(255, 220, 150, 0.6);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1b1b29, var(--bg-dark));
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* 9:16 Mobile Frame */
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      position: relative;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 2;
+    }
+
+    /* Feature 2: Ambient Glowing Lights */
+    .lights-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .light-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,215,150,0) 70%);
+      animation: floatOrb linear infinite;
+      opacity: 0.4;
+    }
+    @keyframes floatOrb {
+      0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+      20% { opacity: 0.6; }
+      80% { opacity: 0.5; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+    }
+
+    /* Feature 3: Interactive Bouncy Buttons */
+    .btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .btn:active, .btn.pop {
+      transform: scale(1.08);
+      background: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    }
+
+    h1 { font-size: 20px; text-align: center; letter-spacing: 0.5px; }
+    p.sub { font-size: 12px; color: rgba(255,255,255,0.7); text-align: center; margin-top: 4px; }
+
+    /* Feature 5: Magnifying Glass Photo Area */
+    .magnifier-container {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      touch-action: none; /* Smooth drag on phone */
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .magnifier-container img {
+      width: 100%;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .lens {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border: 2px solid rgba(255,255,255,0.9);
+      border-radius: 50%;
+      box-shadow: 0 0 18px rgba(0,0,0,0.6), inset 0 0 10px rgba(255,255,255,0.4);
+      pointer-events: none;
+      display: none;
+      background-repeat: no-repeat;
+      z-index: 10;
+    }
+
+    /* Feature 7: Scratch Card */
+    .scratch-box {
+      position: relative;
+      width: 100%;
+      height: 90px;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.05);
+      border: 1px dashed rgba(255,255,255,0.3);
+    }
+    .secret-msg {
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      padding: 10px;
+    }
+    canvas#scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* Typewriter Text */
+    .letter-text {
+      font-size: 14px;
+      line-height: 1.7;
+      min-height: 60px;
+      color: rgba(255,255,255,0.9);
+      margin-top: 10px;
+    }
+
+    /* Header Audio Toggle */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .icon-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .icon-btn:active { transform: scale(1.2); }
+
+    /* Fireworks Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="lights-bg" id="lightsBg"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div>
+        <h1 style="text-align:left;">✨ For You</h1>
+        <p class="sub" style="text-align:left;">Interactive Web Gift (v1)</p>
+      </div>
+      <button class="icon-btn" id="soundToggle" title="Sound On/Off">🔊</button>
+    </div>
+
+    <!-- Feature 5: Magnifying Glass Photo -->
+    <div class="glass-card">
+      <p style="font-size:13px; margin-bottom:10px; opacity:0.85;">
+        🔍 <b>မှန်ဘီလူး (Magnifier):</b> ပုံပေါ်မှာ လက်နဲ့ဖိဆွဲပြီး ချဲ့ကြည့်ပါ
+      </p>
+      <div class="magnifier-container" id="magContainer">
+        <!-- နောက်ပိုင်းမှာ ကိုယ့်စိတ်ကြိုက်ပုံ URL/Base64 လဲလို့ရ -->
+        <img id="magImg" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&q=80" alt="Memory Photo" crossorigin="anonymous" />
+        <div class="lens" id="magLens"></div>
+      </div>
+    </div>
+
+    <!-- Feature 7: Scratch to Reveal -->
+    <div class="glass-card">
+      <p style="font-size:13px; margin-bottom:8px; opacity:0.85;">
+        ✨ <b>ခြစ်ကြည့်ပါ (Scratch Card):</b> အောက်ကအပြာ/မီးခိုးပြင်ကို လက်နဲ့ပွတ်ပါ
+      </p>
+      <div class="scratch-box">
+        <div class="secret-msg">မင်းရှိနေလို့ ငါ့နေ့ရက်တွေ အရမ်းလှပနေတာပါ 🤍</div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+    </div>
+
+    <!-- Feature 8: Typewriter Letter -->
+    <div class="glass-card">
+      <button class="btn" id="openLetterBtn">💌 လျှို့ဝှက်စာလွှာ ဖွင့်ဖတ်မယ်</button>
+      <div class="letter-text" id="letterText"></div>
+    </div>
+
+    <!-- Feature 10: Finale Celebration -->
+    <div class="glass-card" style="text-align:center;">
+      <button class="btn" id="celebrateBtn">🎆 မီးရှူးမီးပန်း ဖောက်မယ်</button>
+    </div>
+  </div>
+
+  <script>
+    // ====== Feature 4: Web Audio Sound Effects (No external mp3 needed) ======
+    let soundEnabled = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx;
+
+    function playTone(freq = 520, duration = 0.08, type = 'sine') {
+      if (!soundEnabled) return;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    document.getElementById('soundToggle').addEventListener('click', (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playTone(660, 0.1);
+    });
+
+    // ====== Feature 2: Ambient Glowing Orbs ======
+    const lightsBg = document.getElementById('lightsBg');
+    for (let i = 0; i < 18; i++) {
+      const orb = document.createElement('div');
+      orb.className = 'light-orb';
+      const size = Math.random() * 14 + 6;
+      orb.style.width = size + 'px';
+      orb.style.height = size + 'px';
+      orb.style.left = Math.random() * 100 + 'vw';
+      orb.style.animationDuration = (Math.random() * 10 + 8) + 's';
+      orb.style.animationDelay = (Math.random() * 10) + 's';
+      lightsBg.appendChild(orb);
+    }
+
+    // ====== Feature 5: Magnifying Glass Logic (Touch + Mouse) ======
+    const magContainer = document.getElementById('magContainer');
+    const magImg = document.getElementById('magImg');
+    const lens = document.getElementById('magLens');
+    const zoom = 2.4;
+
+    function moveLens(e) {
+      e.preventDefault();
+      const rect = magImg.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      let x = clientX - rect.left;
+      let y = clientY - rect.top;
+
+      if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+        lens.style.display = 'none';
+        return;
+      }
+
+      lens.style.display = 'block';
+      lens.style.backgroundImage = `url('${magImg.src}')`;
+      lens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+
+      const lw = lens.offsetWidth / 2;
+      const lh = lens.offsetHeight / 2;
+      lens.style.left = `${x - lw}px`;
+      lens.style.top = `${y - lh}px`;
+      lens.style.backgroundPosition = `-${x * zoom - lw}px -${y * zoom - lh}px`;
+    }
+
+    magContainer.addEventListener('touchstart', (e) => { playTone(440, 0.05); moveLens(e); });
+    magContainer.addEventListener('touchmove', moveLens);
+    magContainer.addEventListener('touchend', () => lens.style.display = 'none');
+    magContainer.addEventListener('mousemove', moveLens);
+    magContainer.addEventListener('mouseleave', () => lens.style.display = 'none');
+
+    // ====== Feature 7: Scratch Card Logic ======
+    const sCanvas = document.getElementById('scratchCanvas');
+    const sCtx = sCanvas.getContext('2d');
+    function initScratch() {
+      const box = sCanvas.parentElement;
+      sCanvas.width = box.offsetWidth;
+      sCanvas.height = box.offsetHeight;
+      sCtx.fillStyle = '#3a3a4a';
+      sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+      sCtx.fillStyle = 'rgba(255,255,255,0.6)';
+      sCtx.font = '14px sans-serif';
+      sCtx.textAlign = 'center';
+      sCtx.fillText('ဒီနေရာကို လက်နဲ့ပွတ်ပါ ✨', sCanvas.width / 2, sCanvas.height / 2 + 5);
+    }
+    initScratch();
+
+    let isScratching = false;
+    function scratch(e) {
+      if (!isScratching) return;
+      const rect = sCanvas.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+      sCtx.globalCompositeOperation = 'destination-out';
+      sCtx.beginPath();
+      sCtx.arc(x, y, 22, 0, Math.PI * 2);
+      sCtx.fill();
+    }
+    sCanvas.addEventListener('mousedown', () => isScratching = true);
+    sCanvas.addEventListener('mouseup', () => isScratching = false);
+    sCanvas.addEventListener('mousemove', scratch);
+    sCanvas.addEventListener('touchstart', (e) => { isScratching = true; playTone(380, 0.04); scratch(e); });
+    sCanvas.addEventListener('touchend', () => isScratching = false);
+    sCanvas.addEventListener('touchmove', (e) => { e.preventDefault(); scratch(e); });
+
+    // ====== Feature 8: Typewriter Letter ======
+    const openLetterBtn = document.getElementById('openLetterBtn');
+    const letterText = document.getElementById('letterText');
+    const message = "အချစ်ဆုံးလေးရေ... အချိန်တွေ ဘယ်လောက်ပြောင်းပြောင်း ငါတို့ရဲ့ အမှတ်တရလေးတွေက အမြဲလှပနေမှာပါ။ ဒီ web လက်ဆောင်လေးက မင်းအတွက်ပဲ သီးသန့်ဖန်တီးထားတာပါ။";
+    let typing = false;
+
+    openLetterBtn.addEventListener('click', () => {
+      playTone(600, 0.1, 'triangle');
+      openLetterBtn.classList.add('pop');
+      setTimeout(() => openLetterBtn.classList.remove('pop'), 200);
+      if (typing) return;
+      typing = true;
+      letterText.textContent = '';
+      let i = 0;
+      const timer = setInterval(() => {
+        letterText.textContent += message[i];
+        playTone(400 + Math.random() * 150, 0.02);
+        i++;
+        if (i >= message.length) {
+          clearInterval(timer);
+          typing = false;
+        }
+      }, 65);
+    });
+
+    // ====== Feature 10: Confetti Fireworks ======
+    const cCanvas = document.getElementById('confettiCanvas');
+    const cCtx = cCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeC() { cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight; }
+    resizeC(); window.addEventListener('resize', resizeC);
+
+    function burst() {
+      playTone(880, 0.18, 'triangle');
+      setTimeout(() => playTone(1100, 0.25, 'sine'), 100);
+      for (let i = 0; i < 65; i++) {
+        particles.push({
+          x: window.innerWidth / 2,
+          y: window.innerHeight * 0.7,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.9) * 16,
+          size: Math.random() * 6 + 3,
+          color: `hsl(${Math.random() * 360}, 85%, 70%)`,
+          life: 100
+        });
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35;
+        p.life--;
+        cCtx.fillStyle = p.color;
+        cCtx.globalAlpha = Math.max(p.life / 100, 0);
+        cCtx.fillRect(p.x, p.y, p.size, p.size);
+        if (p.life <= 0) particles.splice(idx, 1);
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+    animateConfetti();
+
+    document.getElementById('celebrateBtn').addEventListener('click', (e) => {
+      e.target.classList.add('pop');
+      setTimeout(() => e.target.classList.remove('pop'), 200);
+      burst();
+    });
+  </script>
+</body>
+</html>
